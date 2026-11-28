@@ -13,9 +13,18 @@ state.json
 state.json.lock
 .DS_Store
 
-# graft's local graph cache for this project, never shared
-/graft/
-.ignore
 
 # built binary (matches module name, e.g. from `go build ./cmd/gcs-connector`)
 /gcs-connector
+
+# Trail and its code map: local only, never commit (only the private home repo keeps trail files).
+# No trailing slash on .trail: it is a symlink into home, and "dir/" patterns do not match symlinks.
+.trail
+.trail.bak
+graft/
+.ignore
+.claude/settings.json
+.claude/settings.local.json
+.claude/helpers/trail-*
+.claude/helpers/graft-*
+.claude/skills/trail/
