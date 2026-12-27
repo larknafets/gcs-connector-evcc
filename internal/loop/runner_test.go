@@ -242,8 +242,8 @@ func TestRun_GracefulShutdown_LetsInFlightCycleFinishWithinTimeout(t *testing.T)
 	// Run must NOT return yet - the cycle hasn't finished and we're well
 	// within ShutdownTimeout.
 	select {
-	case <-done:
-		t.Fatal("Run returned before the in-flight cycle finished")
+	case err := <-done:
+		t.Fatalf("Run returned before the in-flight cycle finished: %v", err)
 	case <-time.After(100 * time.Millisecond):
 	}
 
