@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1
-FROM --platform=$BUILDPLATFORM golang:1.27 AS builder
+# go.mod is the source, the release workflow passes it in; this default is for a build by hand.
+ARG GO_VERSION=1.27
+FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
 ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETVARIANT

@@ -96,7 +96,7 @@ cd gcs-connector-evcc
 go build -o gcs-connector ./cmd/gcs-connector
 ```
 
-Benötigt Go 1.25 oder neuer.
+Benötigt die Go-Version aus `go.mod` oder neuer.
 
 ## Erststart / Konfiguration
 
